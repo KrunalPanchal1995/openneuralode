@@ -18,7 +18,7 @@ import pathlib
 
 import numpy as np
 
-# where figures are saved (works as a script and in Jupyter/Colab)
+# Folder where figures are saved (works both as a script and in Jupyter/Colab).
 OUT = (pathlib.Path(__file__).resolve().parent if "__file__" in globals() else pathlib.Path(".")) / "out"
 K_SPRING = 4.0      # spring stiffness divided by mass (1/s^2)
 C_DAMP = 0.4        # friction divided by mass (1/s)
@@ -32,7 +32,7 @@ C_DAMP = 0.4        # friction divided by mass (1/s)
 #     dx/dt = v          (position changes at the speed v)
 #     dv/dt = -k x - c v (velocity changes by the spring pull and the friction)
 #
-# Check by hand at x = 1 m, v = 0 with k = 4: dx/dt = 0 and dv/dt = -4 m/s^2.
+# Check by hand at x = 1 m, v = 0 with k = 4: the mass is momentarily at rest at maximum stretch, so dx/dt = 0, while dv/dt = -4 m/s^2.
 
 # %%
 def field(state, k=K_SPRING, c=C_DAMP):
@@ -57,7 +57,7 @@ def follow_arrows(start, dt=0.005, n=1200, k=K_SPRING, c=C_DAMP):
 
 
 def exact_position(t, k=K_SPRING, c=C_DAMP):
-    """Exact x(t) for a start at x = 1 m, v = 0 (valid while c < 2 sqrt(k): the mass overshoots)."""
+    """Exact x(t) for a start at x = 1 m, v = 0 (valid while friction is light enough for the mass to overshoot the rest point, i.e. c < 2*sqrt(k))."""
     if c >= 2 * np.sqrt(k):
         raise ValueError("too much friction: no wobble, this formula does not apply")
     wd = np.sqrt(k - c * c / 4.0)
